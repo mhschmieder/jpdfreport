@@ -144,4 +144,8 @@ public final class PdfColors {
     // Define Pull-Back Load Status colors.
     public static final int PULL_BACK_LOAD_STATUS_OK = Color.green;
     public static final int PULL_BACK_LOAD_STATUS_FAIL = LIGHTBURGUNDY;
+
+    // NOTE: The constructor is disabled, as this is a static utilities class.
+    private PdfColors() {
+    }
 }

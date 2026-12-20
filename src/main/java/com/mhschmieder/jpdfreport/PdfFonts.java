@@ -64,26 +64,26 @@ public final class PdfFonts {
         try {
             // Ensure a consistent header font throughout the report.
             _headerFont = new Font( document, CoreFont.HELVETICA_BOLD );
-            _headerFont.setSize( 18f );
+            _headerFont.setSize( 18.0f );
 
             // Ensure a consistent footer font throughout the report.
             _footerFont = new Font( document, CoreFont.HELVETICA );
-            _footerFont.setSize( 10f );
+            _footerFont.setSize( 10.0f );
             _footerFont.setItalic( true );
 
             // Ensure a consistent section header font throughout the report.
             _sectionHeaderFont = new Font( document, CoreFont.HELVETICA_BOLD );
-            _sectionHeaderFont.setSize( 16f );
+            _sectionHeaderFont.setSize( 16.0f );
 
             // Ensure a consistent table header font throughout the report.
             _tableHeaderFont = new Font( document, CoreFont.HELVETICA_BOLD );
             _tableHeaderFont.setSize( needMediumTableFonts
                                       ? 6.5f
                                       : needSmallTableFonts
-                                        ? 5f
+                                        ? 5.0f
                                         : needBorderlessTableFonts
-                                          ? 6f
-                                          : 8f );
+                                          ? 6.0f
+                                          : 8.0f );
             _tableHeaderFont.setItalic( true );
 
             // Ensure a consistent table cell font throughout the report.
@@ -91,39 +91,39 @@ public final class PdfFonts {
             _tableCellFont.setSize( needMediumTableFonts
                                     ? 6.5f
                                     : needSmallTableFonts
-                                      ? 5f
+                                      ? 5.0f
                                       : needBorderlessTableFonts
-                                        ? 6f
-                                        : 8f );
+                                        ? 6.0f
+                                        : 8.0f );
 
             // Ensure a consistent table label font throughout the report.
             _tableLabelFont = new Font( document, CoreFont.HELVETICA_BOLD );
-            _tableLabelFont.setSize( 10f );
+            _tableLabelFont.setSize( 10.0f );
 
             // Ensure a consistent chart label font throughout the report.
             _chartLabelFont = new Font( document, CoreFont.HELVETICA_BOLD );
-            _chartLabelFont.setSize( 15f );
+            _chartLabelFont.setSize( 15.0f );
 
             // Ensure a consistent axis label font throughout the report.
             _axisLabelFont = new Font( document, CoreFont.HELVETICA );
-            _axisLabelFont.setSize( 6f );
+            _axisLabelFont.setSize( 6.0f );
 
             // Ensure a consistent properties header font throughout the report.
             _propertiesHeaderFont = new Font( document,
                                               CoreFont.HELVETICA_BOLD );
-            _propertiesHeaderFont.setSize( 13f );
+            _propertiesHeaderFont.setSize( 13.0f );
 
             // Ensure a consistent properties font throughout the report.
             _propertiesFont = new Font( document, CoreFont.HELVETICA );
-            _propertiesFont.setSize( 12f );
+            _propertiesFont.setSize( 12.0f );
 
             // Ensure a consistent notes header font throughout the report.
             _notesHeaderFont = new Font( document, CoreFont.HELVETICA_BOLD );
-            _notesHeaderFont.setSize( 12f );
+            _notesHeaderFont.setSize( 12.0f );
 
             // Ensure a consistent notes font throughout the report.
             _notesFont = new Font( document, CoreFont.HELVETICA );
-            _notesFont.setSize( 11f );
+            _notesFont.setSize( 11.0f );
         }
         catch ( final Exception e ) {
             e.printStackTrace();

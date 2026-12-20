@@ -126,6 +126,10 @@ public final class PdfTools {
 
     private static final Pattern PATTERN = Pattern.compile( "\\r?\\n" );
 
+    // NOTE: The constructor is disabled, as this is a static utilities class.
+    private PdfTools() {
+    }
+
     /*
     @SuppressWarnings("nls")
     public static void addEmptyLines( final TextColumn column,
@@ -198,12 +202,12 @@ public final class PdfTools {
         tableCell.setPenColor( Color.black );
         tableCell.setBrushColor( textFillColor );
         tableCell.setTextAlignment( align );
-        tableCell.setPadding( 4f );
+        tableCell.setPadding( 4.0f );
 
         if ( !paintBorders ) {
             //tableCell.setNoBorders(); // NOTE: Replaced in API by method below
             tableCell.setBorders( false );
-            tableCell.setBottomPadding( 0f );
+            tableCell.setBottomPadding( 0.0f );
         }
 
         rowData.add( tableCell );
@@ -288,7 +292,7 @@ public final class PdfTools {
     // tables. Not used currently, but should be applied to all tables.
     public static void appendMissingCells( final List< List< Cell > > tableData,
                                            final Font tableCellFont ) {
-        final List< Cell > firstRow = tableData.get( 0 );
+        final List< Cell > firstRow = tableData.getFirst();
         final int numOfColumns = firstRow.size();
         for ( final List< Cell > dataRow : tableData ) {
             final int dataRowColumns = dataRow.size();
@@ -352,7 +356,6 @@ public final class PdfTools {
     }
 
     // Utility method to create a labeled table with the given column names.
-    @SuppressWarnings( "nls" )
     public static Table createTable( final List< List< Cell > > tableData,
                                      final PdfFonts fonts,
                                      final String[] spanNames,
@@ -402,7 +405,7 @@ public final class PdfTools {
                 // width now, after scaling from pixels to points.
                 // TODO: Modify the addTableCell method to do this?
                 if ( columnWidthsInPixels != null ) {
-                    float columnSpanWidth = 0f;
+                    float columnSpanWidth = 0.0f;
                     for ( int i = 0; i < columnSpan; i++ ) {
                         final float columnWidth =
                                 columnWidthsInPixels[ columnWidthIndex++ ]
@@ -417,9 +420,9 @@ public final class PdfTools {
                 spanLengthIndex++;
 
                 // NOTE: Due to a bug (or weird design decision) in PDFjet, we
-                // have to blank-fill the unused columns, or we get run-time
-                // indexing crashes thanks to look-ahead to non-existent columns
-                // in the PDFjet source code.
+                //  have to blank-fill the unused columns, or we get run-time
+                //  indexing crashes thanks to look-ahead to non-existent
+                //  columns in the PDFjet source code.
                 columnBlankEndIndex = ( spanLengthIndex >= spanLengths.length )
                                       ? numberOfColumns - 1
                                       : ( columnBlankStartIndex + columnSpan )
@@ -434,7 +437,7 @@ public final class PdfTools {
                                   "" );
 
                     // Make sure the blankers don't add any overall width.
-                    spanHeaders.get( columnIndex ).setWidth( 0f );
+                    spanHeaders.get( columnIndex ).setWidth( 0.0f );
 
                     columnIndex++;
                 }
@@ -649,7 +652,6 @@ public final class PdfTools {
 
     // Generic method to get the report title for a PDF report.
     // TODO: Move this to a more general package for reuse in other formats.
-    @SuppressWarnings( "nls" )
     public static String getReportTitle( final ProductBranding productBranding,
                                          final String reportSubtitle ) {
         final StringBuilder reportTitle = new StringBuilder();
@@ -854,7 +856,7 @@ public final class PdfTools {
                       designerItem.toString() );
 
         final StringBuilder dateItem
-                = new StringBuilder( "Date: " ); //$NON-NLS-1$
+                = new StringBuilder( "Date: " );
         dateItem.append( date );
         addParagraph( paragraphs,
                       Align.CENTER,
@@ -865,7 +867,7 @@ public final class PdfTools {
         // TODO: Once up to Java 17, make use of Text Blocks?
         if ( useProjectNotes ) {
             final StringBuilder notesHeader = new StringBuilder(
-                    "Project Notes: " ); //$NON-NLS-1$
+                    "Project Notes: " );
             addParagraph( paragraphs,
                           Align.CENTER,
                           fonts._notesHeaderFont,
@@ -937,7 +939,6 @@ public final class PdfTools {
     }
     */
 
-    @SuppressWarnings( "nls" )
     public static void addEmptyLines( final List< Paragraph > paragraphs,
                                       final int alignment,
                                       final Font font,
@@ -980,9 +981,10 @@ public final class PdfTools {
     }
 
     // Generic method to create PDF-ready Information Table Data.
-    public static List< List< Cell > > createInformationTableData( final PdfFonts borderlessTableFonts,
-                                                                   final int align,
-                                                                   final String[] information )
+    public static List< List< Cell > > createInformationTableData(
+            final PdfFonts borderlessTableFonts,
+            final int align,
+            final String[] information )
             throws Exception {
         // Information tables only have one column, with multiple rows.
         final List< List< Cell > > informationTableData = new ArrayList<>();
@@ -1213,7 +1215,7 @@ public final class PdfTools {
         // Scale and output the image sources to fit the PDF page destination.
         final double xOffset = PORTRAIT_LEFT_MARGIN;
         final double yOffset = PORTRAIT_TOP_MARGIN + ( ( chartLabel != null )
-                                                       ? 30d
+                                                       ? 30.0d
                                                        : 0.0d );
         double chart2AdjustmentY = 0.0d;
         double legendAdjustmentX = 0.0d;
