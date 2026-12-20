@@ -59,6 +59,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 import javax.imageio.ImageIO;
 
@@ -93,7 +94,7 @@ import javax.imageio.ImageIO;
 public final class PdfTools {
 
     // Declare the default point size per inch.
-    public static final float POINTS_PER_INCH = 72f;
+    public static final float POINTS_PER_INCH = 72.0f;
 
     // Use Letter page size as most common case, for scaling/clipping/etc.
     public static final float[] PORTRAIT_PAGE_SIZE = Letter.PORTRAIT;
@@ -103,11 +104,12 @@ public final class PdfTools {
     public static final float PORTRAIT_LEFT_MARGIN = 0.75f * POINTS_PER_INCH;
     public static final float PORTRAIT_TOP_MARGIN = 0.75f * POINTS_PER_INCH;
     public static final float PORTRAIT_RIGHT_MARGIN = 0.5f * POINTS_PER_INCH;
+
     // We only need to compute the resulting layout size once.
     public static final float PORTRAIT_PAGE_LAYOUT_WIDTH =
             PORTRAIT_PAGE_SIZE[ 0 ] - PORTRAIT_LEFT_MARGIN
             - PORTRAIT_RIGHT_MARGIN;
-    public static final float PORTRAIT_BOTTOM_MARGIN = 1f * POINTS_PER_INCH;
+    public static final float PORTRAIT_BOTTOM_MARGIN = 1.0f * POINTS_PER_INCH;
     public static final float PORTRAIT_PAGE_LAYOUT_HEIGHT =
             PORTRAIT_PAGE_SIZE[ 1 ] - PORTRAIT_TOP_MARGIN
             - PORTRAIT_BOTTOM_MARGIN;
@@ -117,10 +119,12 @@ public final class PdfTools {
     public static final float LANDSCAPE_PAGE_LAYOUT_WIDTH =
             LANDSCAPE_PAGE_SIZE[ 0 ] - LANDSCAPE_LEFT_MARGIN
             - LANDSCAPE_RIGHT_MARGIN;
-    public static final float LANDSCAPE_BOTTOM_MARGIN = 1f * POINTS_PER_INCH;
+    public static final float LANDSCAPE_BOTTOM_MARGIN = 1.0f * POINTS_PER_INCH;
     public static final float LANDSCAPE_PAGE_LAYOUT_HEIGHT =
             LANDSCAPE_PAGE_SIZE[ 1 ] - LANDSCAPE_TOP_MARGIN
             - LANDSCAPE_BOTTOM_MARGIN;
+
+    private static final Pattern PATTERN = Pattern.compile( "\\r?\\n" );
 
     /*
     @SuppressWarnings("nls")
@@ -869,7 +873,7 @@ public final class PdfTools {
 
             // Iterate over each line of the Project Notes.
             final String notesItem = projectNotes;
-            final String lines[] = notesItem.split( "\\r?\\n" ); //$NON-NLS-1$
+            final String[] lines = PATTERN.split( notesItem );
             for ( final String line : lines ) {
                 addParagraph( paragraphs, Align.LEFT, fonts._notesFont, line );
             }
