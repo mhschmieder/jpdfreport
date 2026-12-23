@@ -655,7 +655,7 @@ public final class PdfTools {
     public static String getReportTitle( final ProductBranding productBranding,
                                          final String reportSubtitle ) {
         final StringBuilder reportTitle = new StringBuilder();
-        reportTitle.append( productBranding.productName );
+        reportTitle.append( productBranding.productName() );
         reportTitle.append( " - " );
         reportTitle.append( reportSubtitle );
 
